@@ -3279,3 +3279,6 @@ body.modal-open {
     font-size: 12px;
     color: var(--text-secondary);
 }
+.notice-history-panel .notice-history-date:not(:first-child) {
+    margin-top: 20px;
+}
