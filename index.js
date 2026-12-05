@@ -43,8 +43,9 @@ window.addEventListener('scroll', () => {
     const copyBtn = document.getElementById('fastCopyBtn');
     if (!section || !btn) return;
 
-    // 完全版方式二：下载链接（huang1111 网盘）
-    const FULL_DOWNLOAD_URL = 'https://pan.huang1111.cn/s/Q1zDGfm';
+    // 方式二：直链（CDN 直链，无需跳转网盘）
+    const DIRECT_DOWNLOAD_URL = 'https://cdn.getswift.cloud/aqfd0';
+    const DIRECT_FILE_NAME = '自动下载程序(Specified).exe';
 
     // 复制文本（使用 Clipboard API）
     function copyText(text, onDone) {
@@ -63,11 +64,27 @@ window.addEventListener('scroll', () => {
         section.classList.toggle('is-open');
     });
 
-    // 方式二：点击下载自动下载程序
+    // 方式二：浏览器直接下载（blob 保存为原始文件名，失败则直接打开直链）
     if (dlBtn) {
         dlBtn.addEventListener('click', function() {
-            if (!FULL_DOWNLOAD_URL) return;
-            window.open(FULL_DOWNLOAD_URL, '_blank');
+            fetch(DIRECT_DOWNLOAD_URL)
+                .then(function(res) {
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    return res.blob();
+                })
+                .then(function(blob) {
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = DIRECT_FILE_NAME;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    setTimeout(function() { URL.revokeObjectURL(url); }, 4000);
+                })
+                .catch(function() {
+                    window.location.href = DIRECT_DOWNLOAD_URL;
+                });
         });
     }
 
