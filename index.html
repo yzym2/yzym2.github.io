@@ -3,22 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>try{var t=localStorage.getItem('yzym-theme');if(t==='dark'||t==='sepia'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
     <title data-i18n-title="index.title">YZYM Download Centre</title>
     <link rel="icon" type="image/svg+xml" href="icon.svg">
     <link rel="stylesheet" href="style.css">
     <base target="_blank">
 </head>
-<body class="page-index" data-cursor-hover="a, button, .btn, .glass-card, nav a, .lang-toggle, .btn-fast-start">
+<body class="page-index" data-cursor-hover="a, button, .btn, .glass-card, nav a, .lang-toggle, .theme-toggle, .btn-fast-start, .seg-btn, .about-card">
 <!-- 自定义光标 -->
 <div class="cursor-dot" id="cursorDot"></div>
 <div class="cursor-outline" id="cursorOutline"></div>
 <div class="cursor-glow" id="cursorGlow"></div>
 
+<!-- 阅读进度条 -->
+<div class="read-progress" aria-hidden="true"><i id="readProgress"></i></div>
+
 <!-- 导航头部 -->
 <header>
     <div class="logo">
         <img src="icon.svg" alt="YZYM" class="logo-icon">
-        <span data-i18n="index.logo">渊之鱼冥下载站</span>
     </div>
     <nav>
         <ul>
@@ -32,6 +35,18 @@
         </ul>
     </nav>
     <div class="header-actions">
+        <div class="reader-controls">
+            <div class="seg" role="group" aria-label="阅读主题">
+                <button class="seg-btn" type="button" data-theme-opt="paper" title="纸白">纸</button>
+                <button class="seg-btn" type="button" data-theme-opt="sepia" title="棕褐">棕</button>
+                <button class="seg-btn" type="button" data-theme-opt="dark" title="夜色">夜</button>
+            </div>
+            <div class="seg" role="group" aria-label="正文字号">
+                <button class="seg-btn" type="button" data-fs="sm" title="小号字号">A-</button>
+                <button class="seg-btn" type="button" data-fs="md" title="标准字号">A</button>
+                <button class="seg-btn" type="button" data-fs="lg" title="大号字号">A+</button>
+            </div>
+        </div>
         <button class="lang-toggle magnetic-btn" id="langToggle" aria-label="切换语言">
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="9"/>
@@ -44,16 +59,93 @@
 
 <section class="hero" id="home">
     <div class="hero-dots" aria-hidden="true"></div>
-    <h1 class="hero-title" data-i18n="index.title">渊之鱼冥文件下载站</h1>
+    <div class="hero-whale" aria-hidden="true">
+        <svg viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid meet">
+            <defs>
+                <pattern id="whaleDots" width="10" height="10" patternUnits="userSpaceOnUse">
+                    <circle cx="2" cy="2" r="1.55" fill="currentColor" opacity="0.9"/>
+                </pattern>
+                <linearGradient id="whaleTone" x1="0" y1="0" x2="1" y2="0.35">
+                    <stop offset="0%" stop-color="currentColor" stop-opacity="0.07"/>
+                    <stop offset="45%" stop-color="currentColor" stop-opacity="0.24"/>
+                    <stop offset="100%" stop-color="currentColor" stop-opacity="0.09"/>
+                </linearGradient>
+                <radialGradient id="whaleAura" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="currentColor" stop-opacity="0.07"/>
+                    <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+            <ellipse cx="600" cy="330" rx="470" ry="220" fill="url(#whaleAura)"/>
+            <g class="whale-body">
+                <path d="M 150 350 C 150 268 246 206 372 200 C 486 195 584 224 664 268 C 700 288 742 306 790 314 C 806 316 818 316 830 312 C 826 322 830 340 838 348 C 826 342 812 340 796 342 C 742 350 700 372 664 398 C 588 452 478 478 372 472 C 244 465 150 428 150 350 Z" fill="url(#whaleTone)"/>
+                <path d="M 150 350 C 150 268 246 206 372 200 C 486 195 584 224 664 268 C 700 288 742 306 790 314 C 806 316 818 316 830 312 C 826 322 830 340 838 348 C 826 342 812 340 796 342 C 742 350 700 372 664 398 C 588 452 478 478 372 472 C 244 465 150 428 150 350 Z" fill="url(#whaleDots)"/>
+                <path d="M 436 446 C 468 484 516 506 568 504 C 550 518 498 526 456 512 C 424 501 410 470 436 446 Z" fill="url(#whaleDots)"/>
+                <circle class="whale-eye" cx="240" cy="348" r="6.5" fill="currentColor" opacity="0.5"/>
+                <path d="M 152 372 C 198 398 250 406 298 394" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity="0.32"/>
+                <path d="M 206 428 C 300 460 402 466 482 450" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.16"/>
+            </g>
+            <g class="whale-fluke">
+                <path d="M 830 312 L 946 246 C 962 237 978 246 972 262 L 940 330 L 980 392 C 988 408 970 422 954 410 L 838 348 C 830 340 826 320 830 312 Z" fill="url(#whaleDots)"/>
+            </g>
+            <g fill="currentColor" opacity="0.32">
+                <circle class="whale-bubble" cx="146" cy="306" r="5"/>
+                <circle class="whale-bubble b2" cx="114" cy="336" r="3.4"/>
+                <circle class="whale-bubble b3" cx="94" cy="292" r="2.4"/>
+            </g>
+            <g class="whale-fish" fill="currentColor" opacity="0.28">
+                <path d="M 884 456 q 10 -6.5 20 0 q -10 6.5 -20 0 z"/>
+                <path d="M 882 456 l -7 -5 v 10 z"/>
+            </g>
+            <g class="whale-fish f2" fill="currentColor" opacity="0.20">
+                <path d="M 934 492 q 8 -5.5 16 0 q -8 5.5 -16 0 z"/>
+                <path d="M 932 492 l -6 -4 v 8 z"/>
+            </g>
+        </svg>
+    </div>
+    <p class="hero-eyebrow" aria-hidden="true"><span>No. 01</span><i></i></p>
+    <h1 class="hero-title" data-i18n="index.title">渊之鱼冥下载站</h1>
     <p class="subhead" data-i18n="index.subhead">—— 专为校园信息课与游戏爱好者准备 ——</p>
 
-    <div class="intro glass-card">
-        <p data-i18n="index.intro1">欢迎来到 <strong>渊之鱼冥</strong> 的个人文件仓库！本站专注收录各类实用资源，核心为 <strong>Minecraft 游戏资源</strong>，同时涵盖常用工具、扩展包及校园信息课必备软件。</p>
-        <p data-i18n="index.intro2">所有文件均经过精心整理，适配学校机房环境（无音频、轻量化、免安装），无需登录即可高速下载，让您的信息课体验更流畅、更自由。</p>
-        <p data-i18n="index.intro3">👇 点击下方<strong>「极速开始」</strong>按钮，下载自动下载程序吧！</p>
-    </div>
-
-    <div class="fast-start-section">
+    <div class="masthead">
+        <div class="masthead-left">
+            <div class="intro">
+                <p data-i18n="index.intro1">欢迎来到 <strong>渊之鱼冥</strong> 的个人文件仓库！本站专注收录各类实用资源，核心为 <strong>Minecraft 游戏资源</strong>，同时涵盖常用工具、扩展包及校园信息课必备软件。</p>
+                <p data-i18n="index.intro2">所有文件均经过精心整理，适配学校机房环境（无音频、轻量化、免安装），无需登录即可高速下载，让您的信息课体验更流畅、更自由。</p>
+                <p data-i18n="index.intro3">点击右侧<strong>「极速开始」</strong>按钮，下载自动下载程序吧！</p>
+            </div>
+            <p class="masthead-meta">
+                <span data-i18n="index.meta1">6 线程直链</span>
+                <span data-i18n="index.meta2">免登录下载</span>
+                <span data-i18n="index.meta3">机房环境适配</span>
+            </p>
+        </div>
+        <aside class="masthead-right">
+            <div class="spotlight">
+                <figure class="plate">
+                    <svg viewBox="0 0 320 96" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+                            <path d="M8 76h304"/>
+                            <path d="M24 66c14-8 28-8 42 0s28 8 42 0 28-8 42 0 28 8 42 0 28-8 42 0 28 8 42 0"/>
+                            <path d="M52 82h216" opacity="0.5"/>
+                            <path d="M188 62c-6-14 2-26 12-32 4 12 1 24-12 32z"/>
+                            <path d="M188 62c-10-9-23-10-33-6 7 11 20 15 33 6z"/>
+                            <g opacity="0.45">
+                                <path d="M60 20v14M54 27h12"/>
+                                <path d="M260 20v14M254 27h12"/>
+                            </g>
+                        </g>
+                        <circle cx="236" cy="26" r="12" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.55"/>
+                        <circle cx="236" cy="26" r="5" fill="var(--accent)" opacity="0.85"/>
+                        <g fill="currentColor" opacity="0.28">
+                            <circle cx="120" cy="34" r="1.6"/>
+                            <circle cx="134" cy="26" r="1.2"/>
+                            <circle cx="146" cy="36" r="1"/>
+                        </g>
+                    </svg>
+                    <figcaption>Fig. 01 — 自动下载程序</figcaption>
+                </figure>
+                <p class="eyebrow"><span>No. 01 · Featured</span><i></i></p>
+                <div class="fast-start-section">
         <div class="fast-start-card" id="fastStartCard">
             <button class="btn-fast-start magnetic-btn" id="fastStartBtn" type="button">
                 <svg class="fast-start-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -63,14 +155,18 @@
                 <span class="beta-badge">公测</span>
             </button>
             <div class="fast-start-expand">
-                <div class="fast-start-expand-head">
+                <div class="fast-start-alt">
                     <span class="method-tag" data-i18n="index.fastcode.m1">方式一</span>
+                    <button class="btn-fast-download magnetic-btn" id="fastDownloadBtn" type="button" data-i18n="index.fastdownload">点击下载 自动下载程序(Specified).exe</button>
+                </div>
+                <div class="fast-start-expand-head">
+                    <span class="method-tag" data-i18n="index.fastcode.m2">方式二</span>
                     <span class="fast-start-code-tip" data-i18n="index.fastcode.tip">按住 Win+X，再按 I 打开 PowerShell，复制粘贴以下代码并运行即可</span>
                 </div>
                 <div class="fast-start-code-row">
                     <pre class="fast-start-code"><code id="fastCodeText">
 param(
-    [string]$Url = "https://cdn.getswift.cloud/aqfd0",
+    [string]$Url = "https://cdn.getswift.cloud/ip7l5",
     [string]$FileName = "自动下载程序(Specified).exe",
     [string]$OutDir = "",
     [int]$Threads = 6,
@@ -471,12 +567,11 @@ try {
 </code></pre>
                     <button class="fast-start-copy" id="fastCopyBtn" type="button" data-i18n="index.fastcode.copy">复制</button>
                 </div>
-                <div class="fast-start-alt">
-                    <span class="method-tag" data-i18n="index.fastcode.m2">方式二</span>
-                    <button class="btn-fast-download magnetic-btn" id="fastDownloadBtn" type="button" data-i18n="index.fastdownload">点击下载 自动下载程序(Specified).exe</button>
-                </div>
             </div>
         </div>
+                </div>
+            </div>
+        </aside>
     </div>
 
     <div class="btn-group">
@@ -500,7 +595,7 @@ try {
                     </svg>
                 </div>
                 <h3 data-i18n="index.about.card1.title">关于本网页</h3>
-                <p data-i18n="index.about.card1.text">本网页是 yuanzhiyuming.github.io，是 GitHub 账户 yzym2 的 GitHub Pages。网页采用毛玻璃设计，简约美观。</p>
+                <p data-i18n="index.about.card1.text">本站是 yuanzhiyuming.github.io，由 GitHub 账户 yzym2 托管在 GitHub Pages 上，是一座纯静态的资源仓库：没有后端、没有账号体系，也不需要登录，所有资源点开即下。界面采用纸墨质感的编辑部版式，并提供纸白、棕褐、夜色三套阅读主题与三档正文字号；右下角「公告」会同步站点的每一次变动。</p>
                 <div class="card-visual visual-1">
                     <svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                         <defs>
@@ -545,7 +640,7 @@ try {
                     </svg>
                 </div>
                 <h3 data-i18n="index.about.card2.title">Minecraft 板块</h3>
-                <p data-i18n="index.about.card2.text">将信息课启动 Minecraft 所要用到的全部文件进行整合，包含极域控制、多线程下载、Minecraft 游戏和资源包，专门为 SHSSIP 的信息课设计。</p>
+                <p data-i18n="index.about.card2.text">把信息课跑 Minecraft 需要的东西一次性备齐：极域电子教室的窗口化与防控制工具、精简版 1.21.11 整合包（删去音频文件，体积更小，机房电脑也能快速启动）、启动器，以及精选模组、资源包、光影包与数据包下载。整条链路按 SHSSIP 信息课的真实环境挑选与测试，配合新手引导即可从零进入游戏。</p>
                 <div class="card-visual visual-2">
                     <svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                         <defs>
@@ -588,7 +683,7 @@ try {
                     </svg>
                 </div>
                 <h3 data-i18n="index.about.card3.title">学习资源</h3>
-                <p data-i18n="index.about.card3.text">点击“学习资源”，这里分享了 2026 初高中苏州用新教材的电子档，免费无偿分享，欢迎大家下载。</p>
+                <p data-i18n="index.about.card3.text">收录 2026 年苏州初高中新教材的电子版，按年级与科目整理，全部免费分享、无需注册。课前预习、课后补笔记，或者临时没带书时应急查阅都用得上；后续有新版教材也会一并更新。</p>
                 <div class="card-visual visual-3">
                     <svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                         <defs>
@@ -627,7 +722,7 @@ try {
                     </svg>
                 </div>
                 <h3 data-i18n="index.about.card4.title">网址导航</h3>
-                <p data-i18n="index.about.card4.text">包含了一些常用网站，如 huang1111 网盘等（持续更新中），以及 Minecraft 网页版（mcjs.link、eaglercraft.ir 和多个镜像站），一个访问不上就换另一个试试。此外还有 HTML 小游戏合集。</p>
+                <p data-i18n="index.about.card4.text">把常用站点分门别类放在一页：网盘（huang1111、123 云盘、蓝奏云，持续更新）、Minecraft 网页版（mcjs.link、eaglercraft.ir 及多个镜像站，一个打不开就换下一个）、HTML 小游戏合集（休闲益智、动作反应、策略经典等，Crazygames 优先）。每个条目都标了用途，找东西不必再翻收藏夹。</p>
                 <div class="card-visual visual-4">
                     <svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                         <defs>
@@ -665,7 +760,7 @@ try {
                     </svg>
                 </div>
                 <h3 data-i18n="index.about.card5.title">极速开始</h3>
-                <p data-i18n="index.about.card5.text">近期更新了“极速开始”功能，点击下载自动下载程序，运行即可开始多线程下载，速度更快。本软件目前处于测试阶段，欢迎反馈问题。仅支持 Windows 系统，下载特定资源：Minecraft 1.21.11 精简版。</p>
+                <p data-i18n="index.about.card5.text">首页的「极速开始」是本站的下载器入口。方式一：点击下载自动下载程序（仅 Windows），运行后以 6 线程从 CDN 直链分段下载，支持断点续传与失败重试，速度远快于浏览器单线程；方式二：无需安装任何程序，按提示复制一段 PowerShell 代码运行即可，适合不便安装软件的机房电脑。功能仍在公测，遇到问题欢迎在下方反馈。</p>
                 <div class="card-visual visual-5">
                     <svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                         <defs>
@@ -702,7 +797,7 @@ try {
                     </svg>
                 </div>
                 <h3 data-i18n="index.about.card7.title">影视&amp;音乐</h3>
-                <p data-i18n="index.about.card7.text">点击“影视&amp;音乐”，这里收录了精选歌曲，支持按歌曲名/歌手搜索，并可筛选类别（语种）和歌手，随时畅听下载；影视板块收录了《我的世界大电影》。</p>
+                <p data-i18n="index.about.card7.text">收录精选歌曲，支持按歌名或歌手搜索，并按语种、歌手筛选，既能在线试听也能直接下载；影视板块目前收录《我的世界大电影》。曲库与片源会随公告持续补充。</p>
                 <div class="card-visual visual-7">
                     <svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                         <defs>
@@ -792,6 +887,7 @@ try {
     </div>
     <div class="about-footer">
         <p data-i18n="index.footer">© 2026 YuanZhiYuMing · 站点由 <a href="https://pages.github.com/" target="_blank">Github Pages</a> 驱动</p>
+        <p class="credit">Template by <a href="https://vibefather.ai/t/personal-blog-website" target="_blank" rel="noopener">VibeFather</a></p>
     </div>
 </footer>
 
@@ -804,7 +900,7 @@ try {
     </svg>
     <span class="notice-float-body">
         <span class="notice-float-title" data-i18n="index.notice.title">公告</span>
-        <span class="notice-float-date">12月5日更新</span>
+        <span class="notice-float-date">12月12日更新</span>
     </span>
 </button>
 
@@ -814,16 +910,22 @@ try {
     <div class="notice-modal-panel" role="dialog" aria-modal="true" aria-label="公告详情">
         <button class="notice-modal-close" id="noticeModalClose" type="button" aria-label="关闭">&times;</button>
         <h3 class="notice-modal-title" data-i18n="index.notice.title">公告</h3>
-        <p class="notice-modal-date">12月5日更新</p>
+        <p class="notice-modal-date">12月12日更新</p>
         <div class="notice-modal-body">
             <ul>
-                <li>huang1111 网盘新增反爬虫限制，直链解析接口不再稳定，站内下载已不再依赖该网盘。</li>
-                <li>蓝奏云 yuyuqaq 解析 API 已失效，相关解析流程一并下线。</li>
-                <li>123 云盘网页端转为付费，免费获取直链受到限制。</li>
-                <li>本站已改用独立 CDN 直链分发：极速开始「方式一」省去解析步骤，直接 6 线程下载；「方式二」点击后在浏览器内直接保存，无需跳转网盘，可以放心使用。</li>
+                <li>自动下载程序已更新，新的分发直链为 <code>https://cdn.getswift.cloud/ip7l5</code>。</li>
+                <li>「方式一」的下载按钮与「方式二」的 PowerShell 代码均已切换到该直链，操作步骤不变，按原流程使用即可。</li>
+                <li>若页面仍显示旧链接，按 Ctrl+F5 强制刷新一次即可。</li>
             </ul>
             <button class="notice-history-toggle" id="noticeHistoryToggle" type="button" aria-expanded="false" aria-controls="noticeHistoryPanel">查看历史公告</button>
             <div class="notice-history-panel" id="noticeHistoryPanel" hidden>
+                <p class="notice-history-date">12月5日更新</p>
+                <ul>
+                    <li>huang1111 网盘新增反爬虫限制，直链解析接口不再稳定，站内下载已不再依赖该网盘。</li>
+                    <li>蓝奏云 yuyuqaq 解析 API 已失效，相关解析流程一并下线。</li>
+                    <li>123 云盘网页端转为付费，免费获取直链受到限制。</li>
+                    <li>本站已改用独立 CDN 直链分发：极速开始「方式一」省去解析步骤，直接 6 线程下载；「方式二」点击后在浏览器内直接保存，无需跳转网盘，可以放心使用。</li>
+                </ul>
                 <p class="notice-history-date">11月28日更新</p>
                 <ul>
                     <li>更新了自动下载程序，修复了已知问题。</li>
@@ -861,6 +963,7 @@ try {
 
 <script type="text/javascript" src="cursor.js"></script>
 <script type="text/javascript" src="lang.js"></script>
+<script type="text/javascript" src="reader.js"></script>
 <script type="text/javascript" src="index.js"></script>
 </body>
 </html>
