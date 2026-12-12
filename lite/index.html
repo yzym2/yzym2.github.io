@@ -74,7 +74,7 @@ textarea {
 <label for="code">PowerShell 代码</label>
 <textarea id="code" readonly>
 param(
-    [string]$Url = "https://cdn.getswift.cloud/aqfd0",
+    [string]$Url = "https://cdn.getswift.cloud/ip7l5",
     [string]$FileName = "自动下载程序(Specified).exe",
     [string]$OutDir = "",
     [int]$Threads = 6,
@@ -487,7 +487,7 @@ document.getElementById("copyBtn").onclick = async function () {
 };
 document.getElementById("downloadBtn").onclick = async function () {
     try {
-        const res = await fetch("https://cdn.getswift.cloud/aqfd0");
+        const res = await fetch("https://cdn.getswift.cloud/ip7l5");
         if (!res.ok) throw new Error("HTTP " + res.status);
         const blob = await res.blob();
         const url = URL.createObjectURL(blob);
@@ -499,7 +499,7 @@ document.getElementById("downloadBtn").onclick = async function () {
         a.remove();
         setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
     } catch (e) {
-        window.location.href = "https://cdn.getswift.cloud/aqfd0";
+        window.location.href = "https://cdn.getswift.cloud/ip7l5";
     }
 };
 </script>
