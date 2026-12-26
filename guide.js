@@ -41,6 +41,42 @@
     const tocLinks = tocList.querySelectorAll('a');
     const allHeadings = content.querySelectorAll('h2, h3, h4');
 
+    /* ===== 移动端大纲抽屉 ===== */
+    const tocToggle = document.getElementById('tocToggle');
+    const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+    const sidebarClose = document.getElementById('sidebarClose');
+    const sidebar = document.getElementById('sidebar');
+
+    function setDrawer(open) {
+        document.body.classList.toggle('sidebar-open', open);
+        if (tocToggle) {
+            tocToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            tocToggle.setAttribute('aria-label', open ? '关闭大纲' : '打开大纲');
+        }
+    }
+    if (tocToggle) {
+        tocToggle.addEventListener('click', function() {
+            setDrawer(!document.body.classList.contains('sidebar-open'));
+        });
+    }
+    if (sidebarBackdrop) {
+        sidebarBackdrop.addEventListener('click', function() { setDrawer(false); });
+    }
+    if (sidebarClose) {
+        sidebarClose.addEventListener('click', function() { setDrawer(false); });
+    }
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') setDrawer(false);
+    });
+    window.addEventListener('resize', function() {
+        if (window.innerWidth > 900) setDrawer(false);
+    });
+    if (sidebar) {
+        sidebar.querySelectorAll('.back-home-btn').forEach(function(link) {
+            link.addEventListener('click', function() { setDrawer(false); });
+        });
+    }
+
     tocLinks.forEach(function(link) {
         link.addEventListener('click', function(e) {
             e.preventDefault();
@@ -51,6 +87,7 @@
                 const top = targetEl.getBoundingClientRect().top + window.pageYOffset - offset;
                 window.scrollTo({ top: top, behavior: 'smooth' });
                 updateActiveLink(targetId);
+                setDrawer(false);
             }
         });
     });

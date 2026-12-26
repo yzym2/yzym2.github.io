@@ -23,15 +23,15 @@
     <div class="logo">
         <img src="icon.svg" alt="YZYM" class="logo-icon">
     </div>
-    <nav>
+    <nav id="siteNav">
         <ul>
-            <li><a href="#home" data-i18n="index.nav.home">首页</a></li>
-            <li><a href="minecraft.html" data-i18n="index.nav.mc">Minecraft 专区</a></li>
-            <li><a href="study.html" data-i18n="index.nav.study">学习资源</a></li>
-            <li><a href="website.html" data-i18n="index.nav.web">网址导航</a></li>
-            <li><a href="av.html" data-i18n="index.nav.av">影视&amp;音乐</a></li>
-            <li><a href="guide.html" data-i18n="index.nav.guide">新手引导</a></li>
-            <li><a href="#about" data-i18n="index.nav.about">关于本站</a></li>
+            <li><a href="#home" target="_self" data-i18n="index.nav.home">首页</a></li>
+            <li><a href="minecraft.html" target="_self" data-i18n="index.nav.mc">Minecraft 专区</a></li>
+            <li><a href="study.html" target="_self" data-i18n="index.nav.study">学习资源</a></li>
+            <li><a href="website.html" target="_self" data-i18n="index.nav.web">网址导航</a></li>
+            <li><a href="av.html" target="_self" data-i18n="index.nav.av">影视&amp;音乐</a></li>
+            <li><a href="guide.html" target="_self" data-i18n="index.nav.guide">新手引导</a></li>
+            <li><a href="#about" target="_self" data-i18n="index.nav.about">关于本站</a></li>
         </ul>
     </nav>
     <div class="header-actions">
@@ -53,6 +53,11 @@
                 <ellipse cx="12" cy="12" rx="4" ry="9"/>
                 <ellipse cx="12" cy="12" rx="9" ry="3"/>
             </svg>
+        </button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="打开导航菜单" aria-controls="siteNav" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
         </button>
     </div>
 </header>
@@ -102,7 +107,6 @@
             </g>
         </svg>
     </div>
-    <p class="hero-eyebrow" aria-hidden="true"><span>No. 01</span><i></i></p>
     <h1 class="hero-title" data-i18n="index.title">渊之鱼冥下载站</h1>
     <p class="subhead" data-i18n="index.subhead">—— 专为校园信息课与游戏爱好者准备 ——</p>
 
@@ -142,9 +146,8 @@
                             <circle cx="146" cy="36" r="1"/>
                         </g>
                     </svg>
-                    <figcaption>Fig. 01 — 自动下载程序</figcaption>
+                    <figcaption>自动下载程序</figcaption>
                 </figure>
-                <p class="eyebrow"><span>No. 01 · Featured</span><i></i></p>
                 <div class="fast-start-section">
         <div class="fast-start-card" id="fastStartCard">
             <button class="btn-fast-start magnetic-btn" id="fastStartBtn" type="button">
@@ -166,7 +169,7 @@
                 <div class="fast-start-code-row">
                     <pre class="fast-start-code"><code id="fastCodeText">
 param(
-    [string]$Url = "https://cdn.getswift.cloud/ip7l5",
+    [string]$Url = "https://cdn.getswift.cloud/6zy8d",
     [string]$FileName = "自动下载程序(Specified).exe",
     [string]$OutDir = "",
     [int]$Threads = 6,
@@ -575,10 +578,10 @@ try {
     </div>
 
     <div class="btn-group">
-        <a href="minecraft.html" class="btn magnetic-btn" data-i18n="index.btn.mc">Minecraft</a>
-        <a href="study.html" class="btn magnetic-btn" data-i18n="index.btn.study">学习资源</a>
-        <a href="website.html" class="btn magnetic-btn" data-i18n="index.btn.web">网址导航</a>
-        <a href="av.html" class="btn magnetic-btn" data-i18n="index.btn.av">影视&amp;音乐</a>
+        <a href="minecraft.html" target="_self" class="btn magnetic-btn" data-i18n="index.btn.mc">Minecraft</a>
+        <a href="study.html" target="_self" class="btn magnetic-btn" data-i18n="index.btn.study">学习资源</a>
+        <a href="website.html" target="_self" class="btn magnetic-btn" data-i18n="index.btn.web">网址导航</a>
+        <a href="av.html" target="_self" class="btn magnetic-btn" data-i18n="index.btn.av">影视&amp;音乐</a>
     </div>
 </section>
 
@@ -900,7 +903,7 @@ try {
     </svg>
     <span class="notice-float-body">
         <span class="notice-float-title" data-i18n="index.notice.title">公告</span>
-        <span class="notice-float-date">12月12日更新</span>
+        <span class="notice-float-date">12月26日更新</span>
     </span>
 </button>
 
@@ -910,15 +913,20 @@ try {
     <div class="notice-modal-panel" role="dialog" aria-modal="true" aria-label="公告详情">
         <button class="notice-modal-close" id="noticeModalClose" type="button" aria-label="关闭">&times;</button>
         <h3 class="notice-modal-title" data-i18n="index.notice.title">公告</h3>
-        <p class="notice-modal-date">12月12日更新</p>
+        <p class="notice-modal-date">12月26日更新</p>
         <div class="notice-modal-body">
             <ul>
-                <li>自动下载程序已更新，新的分发直链为 <code>https://cdn.getswift.cloud/ip7l5</code>。</li>
-                <li>「方式一」的下载按钮与「方式二」的 PowerShell 代码均已切换到该直链，操作步骤不变，按原流程使用即可。</li>
-                <li>若页面仍显示旧链接，按 Ctrl+F5 强制刷新一次即可。</li>
+                <li>优化了下载程序，极速开始的分发直链已更新为 <code>https://cdn.getswift.cloud/6zy8d</code>。</li>
+                <li>更新了网站 UI：全站统一为纸墨编辑部风格，并修复移动端多处适配问题。</li>
             </ul>
             <button class="notice-history-toggle" id="noticeHistoryToggle" type="button" aria-expanded="false" aria-controls="noticeHistoryPanel">查看历史公告</button>
             <div class="notice-history-panel" id="noticeHistoryPanel" hidden>
+                <p class="notice-history-date">12月12日更新</p>
+                <ul>
+                    <li>自动下载程序已更新，新的分发直链为 <code>https://cdn.getswift.cloud/ip7l5</code>。</li>
+                    <li>「方式一」的下载按钮与「方式二」的 PowerShell 代码均已切换到该直链，操作步骤不变，按原流程使用即可。</li>
+                    <li>若页面仍显示旧链接，按 Ctrl+F5 强制刷新一次即可。</li>
+                </ul>
                 <p class="notice-history-date">12月5日更新</p>
                 <ul>
                     <li>huang1111 网盘新增反爬虫限制，直链解析接口不再稳定，站内下载已不再依赖该网盘。</li>

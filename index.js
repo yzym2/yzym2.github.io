@@ -17,6 +17,30 @@ window.addEventListener('scroll', () => {
     }
 });
 
+// 移动端导航菜单
+(function() {
+    const toggle = document.getElementById('navToggle');
+    const nav = document.getElementById('siteNav');
+    if (!toggle || !nav) return;
+    function setOpen(open) {
+        document.body.classList.toggle('nav-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
+    }
+    toggle.addEventListener('click', function() {
+        setOpen(!document.body.classList.contains('nav-open'));
+    });
+    nav.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() { setOpen(false); });
+    });
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') setOpen(false);
+    });
+    window.addEventListener('resize', function() {
+        if (window.innerWidth > 900) setOpen(false);
+    });
+})();
+
 
 (function() {
     const reveals = document.querySelectorAll('.reveal');
@@ -44,7 +68,7 @@ window.addEventListener('scroll', () => {
     if (!section || !btn) return;
 
     // 方式二：直链（CDN 直链，无需跳转网盘）
-    const DIRECT_DOWNLOAD_URL = 'https://cdn.getswift.cloud/ip7l5';
+    const DIRECT_DOWNLOAD_URL = 'https://cdn.getswift.cloud/6zy8d';
     const DIRECT_FILE_NAME = '自动下载程序(Specified).exe';
 
     // 复制文本（使用 Clipboard API）
