@@ -68,7 +68,7 @@ window.addEventListener('scroll', () => {
     if (!section || !btn) return;
 
     // 方式二：直链（CDN 直链，无需跳转网盘）
-    const DIRECT_DOWNLOAD_URL = 'https://cdn.getswift.cloud/6zy8d';
+    const DIRECT_DOWNLOAD_URL = 'https://cdn.getswift.cloud/w46x8';
     const DIRECT_FILE_NAME = '自动下载程序(Specified).exe';
 
     // 复制文本（使用 Clipboard API）
